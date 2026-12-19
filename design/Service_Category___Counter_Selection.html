@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Category &amp; Counter Selection — QueuePass Bank</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="dea221887b182af5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8ED5FF',
+        'on-primary': '#00354A',
+        'primary-container': '#38BDF8',
+        'on-primary-container': '#002A3C',
+        'secondary': '#4EDEA3',
+        'on-secondary': '#003824',
+        'secondary-container': '#00A572',
+        'on-secondary-container': '#002114',
+        'tertiary': '#FFC174',
+        'on-tertiary': '#472A00',
+        'tertiary-container': '#F59E0B',
+        'on-tertiary-container': '#3B2200',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0B1326',
+        'on-background': '#DAE2FD',
+        'surface': '#0B1326',
+        'surface-dim': '#060E20',
+        'surface-bright': '#31394D',
+        'surface-container-lowest': '#060E20',
+        'surface-container-low': '#131B2E',
+        'surface-container': '#171F33',
+        'surface-container-high': '#222A3D',
+        'surface-container-highest': '#2D3449',
+        'on-surface': '#DAE2FD',
+        'surface-variant': '#3E484F',
+        'on-surface-variant': '#BDC8D1',
+        'outline': '#87929A',
+        'outline-variant': '#283044',
+        'inverse-surface': '#DAE2FD',
+        'inverse-on-surface': '#283044',
+        'inverse-primary': '#00668A',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-display': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '700' }],
+        'mono-display-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto w-full pb-24">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center gap-gutter-md">
+      <a href="../qr-scan-bank-service/QRScanBankService.html" aria-label="Back to QR Scan" class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center hover:bg-surface-bright transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md">arrow_back</span>
+      </a>
+      <div>
+        <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Check-In Details</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Apex Bank · Main Branch</p>
+      </div>
+    </header>
+
+    <main class="px-page-margin flex-1 flex flex-col gap-gutter-xl">
+
+      <!-- Step 1: Service Category Tabs -->
+      <section aria-label="Step 1: Service category" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">1 · Service Category</h2>
+        </div>
+
+        <div role="tablist" aria-label="Service categories" class="grid grid-cols-2 gap-gutter-sm">
+          <button role="tab" type="button" data-category="teller" aria-selected="true" class="cat-tab py-gutter-sm px-gutter-md rounded-md bg-primary-container text-on-primary-container font-label text-label-lg text-center transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Teller &amp; Cash</span>
+          </button>
+          <button role="tab" type="button" data-category="accounts" aria-selected="false" class="cat-tab py-gutter-sm px-gutter-md rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg text-center hover:bg-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Accounts</span>
+          </button>
+          <button role="tab" type="button" data-category="loans" aria-selected="false" class="cat-tab py-gutter-sm px-gutter-md rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg text-center hover:bg-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Loans &amp; Credit</span>
+          </button>
+          <button role="tab" type="button" data-category="business" aria-selected="false" class="cat-tab py-gutter-sm px-gutter-md rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg text-center hover:bg-surface-container-high transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Business</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 2: Reason for Visit Pills -->
+      <section aria-label="Step 2: Reason for visit" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">2 · Reason for Visit</h2>
+        <div id="reason-pills" class="flex flex-wrap gap-gutter-sm">
+          <button type="button" data-pressed="true" class="reason-pill px-gutter-md py-gutter-sm rounded-full bg-primary-container/20 text-primary border border-primary-container font-label text-label-sm">
+            <span data-design-text-token="label-sm">Cash Deposit / Withdrawal</span>
+          </button>
+          <button type="button" data-pressed="false" class="reason-pill px-gutter-md py-gutter-sm rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface">
+            <span data-design-text-token="label-sm">Check Clearing &amp; Drafts</span>
+          </button>
+          <button type="button" data-pressed="false" class="reason-pill px-gutter-md py-gutter-sm rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface">
+            <span data-design-text-token="label-sm">Foreign Exchange</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Step 3: Choose Counter List -->
+      <section aria-label="Step 3: Choose counter" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">3 · Choose Counter</h2>
+
+        <div id="counter-list" class="flex flex-col gap-gutter-sm">
+          <!-- Fastest available (Auto) -->
+          <div role="button" tabindex="0" aria-pressed="true" class="counter-option rounded-lg bg-surface-container-high border-2 border-primary-container p-gutter-lg flex items-center justify-between gap-gutter-md cursor-pointer">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-title-md text-primary">bolt</span>
+              <div class="min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Fastest available (Auto)</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Assigns next open desk · 3 ahead</p>
+              </div>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary tabular-nums shrink-0">~6 min</span>
+          </div>
+
+          <!-- Counter 3 -->
+          <div role="button" tabindex="0" aria-pressed="false" class="counter-option rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-high cursor-pointer">
+            <div class="min-w-0">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Counter 3 · Maya Chen</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">3 in queue · Teller &amp; Cash</p>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary tabular-nums shrink-0">~6 min</span>
+          </div>
+
+          <!-- Counter 5 -->
+          <div role="button" tabindex="0" aria-pressed="false" class="counter-option rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-high cursor-pointer">
+            <div class="min-w-0">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Counter 5 · David Park</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">4 in queue · Teller &amp; Cash</p>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums shrink-0">~9 min</span>
+          </div>
+
+          <!-- Counter 7 -->
+          <div role="button" tabindex="0" aria-pressed="false" class="counter-option rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-surface-container-high cursor-pointer">
+            <div class="min-w-0">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Counter 7 · Elena Rostova</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">5 in queue · FX &amp; Drafts</p>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-tertiary tabular-nums shrink-0">~12 min</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step-back allowance reminder + Primary CTA -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-md flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-tertiary shrink-0">swap_vert</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Running late? You can step back 1 spot up to <span class="text-tertiary font-semibold">2 times</span> per visit without losing your place.
+          </p>
+        </div>
+
+        <a id="confirm-token-btn" href="../live-token-queue-status/LiveTokenQueueStatus.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Get Token</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Persistent 2-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface-container-low border-t border-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-2 h-16">
+        <a href="../live-token-queue-status/LiveTokenQueueStatus.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">My Token</span>
+        </a>
+        <a href="../qr-scan-bank-service/QRScanBankService.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-primary border-t-2 border-primary-container">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">qr_code_scanner</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Scan QR</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    const reasonsByCategory = {
+      teller: ['Cash Deposit / Withdrawal', 'Check Clearing & Drafts', 'Foreign Exchange'],
+      accounts: ['Open New Account', 'Debit Card Replacement', 'ID & KYC Update'],
+      loans: ['Mortgage Consultation', 'Personal Loan Inquiry', 'Rate Refinance'],
+      business: ['Wire Transfer', 'Merchant Deposit', 'Treasury Advisory']
+    };
+
+    const pillsContainer = document.getElementById('reason-pills');
+    function bindPills() {
+      pillsContainer.querySelectorAll('.reason-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          pillsContainer.querySelectorAll('.reason-pill').forEach(p => {
+            p.setAttribute('data-pressed', 'false');
+            p.className = 'reason-pill px-gutter-md py-gutter-sm rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-sm hover:text-on-surface';
+          });
+          pill.setAttribute('data-pressed', 'true');
+          pill.className = 'reason-pill px-gutter-md py-gutter-sm rounded-full bg-primary-container/20 text-primary border border-primary-container font-label text-label-sm';
+        });
+      });
+    }
+    bindPills();
+
+    document.querySelectorAll('.cat-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.cat-tab').forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.className = 'cat-tab py-gutter-sm px-gutter-md rounded-md bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-lg text-center hover:bg-surface-container-high transition-colors duration-state-change';
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.className = 'cat-tab py-gutter-sm px-gutter-md rounded-md bg-primary-container text-on-primary-container font-label text-label-lg text-center transition-colors duration-state-change';
+
+        const cat = tab.getAttribute('data-category');
+        const list = reasonsByCategory[cat] || reasonsByCategory.teller;
+        pillsContainer.innerHTML = list.map((label, idx) => {
+          const active = idx === 0;
+          return `<button type="button" data-pressed="${active}" class="reason-pill px-gutter-md py-gutter-sm rounded-full ${active ? 'bg-primary-container/20 text-primary border border-primary-container' : 'bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface'} font-label text-label-sm"><span data-design-text-token="label-sm">${label}</span></button>`;
+        }).join('');
+        bindPills();
+      });
+    });
+
+    const counterOptions = document.querySelectorAll('.counter-option');
+    counterOptions.forEach(opt => {
+      opt.addEventListener('click', () => {
+        counterOptions.forEach(o => {
+          o.setAttribute('aria-pressed', 'false');
+          o.classList.remove('bg-surface-container-high', 'border-2', 'border-primary-container');
+          o.classList.add('bg-surface-container', 'border', 'border-outline-variant');
+        });
+        opt.setAttribute('aria-pressed', 'true');
+        opt.classList.remove('bg-surface-container', 'border', 'border-outline-variant');
+        opt.classList.add('bg-surface-container-high', 'border-2', 'border-primary-container');
+      });
+    });
+  </script>
+
+
+</body></html>

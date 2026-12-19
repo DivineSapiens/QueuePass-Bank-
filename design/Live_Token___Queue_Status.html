@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Token &amp; Queue Status — QueuePass Bank</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="dea221887b182af5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8ED5FF',
+        'on-primary': '#00354A',
+        'primary-container': '#38BDF8',
+        'on-primary-container': '#002A3C',
+        'secondary': '#4EDEA3',
+        'on-secondary': '#003824',
+        'secondary-container': '#00A572',
+        'on-secondary-container': '#002114',
+        'tertiary': '#FFC174',
+        'on-tertiary': '#472A00',
+        'tertiary-container': '#F59E0B',
+        'on-tertiary-container': '#3B2200',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0B1326',
+        'on-background': '#DAE2FD',
+        'surface': '#0B1326',
+        'surface-dim': '#060E20',
+        'surface-bright': '#31394D',
+        'surface-container-lowest': '#060E20',
+        'surface-container-low': '#131B2E',
+        'surface-container': '#171F33',
+        'surface-container-high': '#222A3D',
+        'surface-container-highest': '#2D3449',
+        'on-surface': '#DAE2FD',
+        'surface-variant': '#3E484F',
+        'on-surface-variant': '#BDC8D1',
+        'outline': '#87929A',
+        'outline-variant': '#283044',
+        'inverse-surface': '#DAE2FD',
+        'inverse-on-surface': '#283044',
+        'inverse-primary': '#00668A',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-display': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '700' }],
+        'mono-display-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto w-full pb-24">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div>
+        <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">QueuePass Bank</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Apex Bank · Main Branch</p>
+      </div>
+      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+        <span data-design-text-token="label-sm">Live Queue</span>
+      </span>
+    </header>
+
+    <main class="px-page-margin flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- Simulated 02:00 Grace Period Alert Banner (Triggered when called) -->
+      <div id="grace-alert-banner" hidden class="rounded-lg bg-tertiary-container text-on-tertiary-container p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="material-symbols-outlined text-title-md shrink-0">notifications_active</span>
+          <div class="min-w-0">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg">It&#39;s your turn at Counter 3</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm">Check in within <span class="font-mono tabular-nums font-semibold">02:00</span> grace window</p>
+          </div>
+        </div>
+        <a href="../turn-alert-grace-period/TurnAlertGracePeriod.html" class="px-gutter-md py-gutter-xs rounded-sm bg-on-tertiary-container text-tertiary font-label text-label-sm shrink-0">
+          <span data-design-text-token="label-sm">Open</span>
+        </a>
+      </div>
+
+      <!-- Active Token Hero Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex items-start justify-between gap-gutter-md">
+          <div>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Your Active Token</p>
+            <p data-design-text-token="mono-display-mobile" class="font-mono text-mono-display-mobile text-primary tabular-nums mt-gutter-xs">A-104</p>
+          </div>
+          <div class="text-right">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Counter 3</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Teller &amp; Cash</p>
+          </div>
+        </header>
+
+        <!-- Real-time Metrics -->
+        <div class="grid grid-cols-2 gap-gutter-md pt-gutter-md border-t border-outline-variant">
+          <div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Ahead of you</p>
+            <p id="ahead-count" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">3 people</p>
+          </div>
+          <div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Est. wait</p>
+            <p id="wait-time" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-secondary tabular-nums">~6 min</p>
+          </div>
+        </div>
+
+        <!-- Live Queue Progress Bar -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Now serving <span class="font-mono text-on-surface tabular-nums">A-101</span></span>
+            <span id="progress-pct" data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary tabular-nums">75%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-surface-container-lowest overflow-hidden">
+            <div id="progress-fill" class="h-full rounded-full bg-secondary transition-all duration-surface-enter" style="width: 75%;"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Step-back Token Swap Card -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Need a couple more minutes?</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-gutter-xs">Swap places with the person directly behind you without re-queuing.</p>
+          </div>
+          <span id="swaps-left-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="shrink-0 inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm tabular-nums">
+            <span data-design-text-token="label-sm">2 left</span>
+          </span>
+        </header>
+
+        <!-- Inline Step-back History (hidden until used) -->
+        <div id="step-back-history" hidden class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">Step-back log</p>
+          <ul id="step-back-list" class="flex flex-col gap-gutter-xs font-body text-body-sm text-on-surface"></ul>
+        </div>
+
+        <footer>
+          <button id="step-back-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm py-gutter-md px-gutter-lg rounded-md bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-bright transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_vert</span>
+            <span data-design-text-token="label-lg">Step back 1 spot</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Turn Alert Chime Toggle & Simulated Turn Trigger -->
+      <section class="rounded-lg bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-title-md text-primary">notifications</span>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Turn alert chime</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Plays sound when Counter 3 calls you</p>
+            </div>
+          </div>
+          <button id="chime-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle turn alert chime" class="w-12 h-7 rounded-full bg-primary-container p-gutter-xs flex items-center justify-end transition-colors duration-state-change">
+            <span class="w-5 h-5 rounded-full bg-on-primary-container"></span>
+          </button>
+        </div>
+
+        <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Preview 02:00 turn alert</span>
+          <button id="simulate-call-btn" type="button" class="font-label text-label-sm text-primary hover:underline">
+            <span data-design-text-token="label-sm">Trigger call alert</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Persistent 2-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface-container-low border-t border-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-2 h-16">
+        <a href="LiveTokenQueueStatus.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-primary border-t-2 border-primary-container">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">confirmation_number</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">My Token</span>
+        </a>
+        <a href="../qr-scan-bank-service/QRScanBankService.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_scanner</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Scan QR</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    let swapsLeft = 2;
+    let ahead = 3;
+    let wait = 6;
+    const swappedWith = ['A-105', 'A-106'];
+
+    const stepBackBtn = document.getElementById('step-back-btn');
+    const swapsBadge = document.getElementById('swaps-left-badge').querySelector('span');
+    const historyBox = document.getElementById('step-back-history');
+    const historyList = document.getElementById('step-back-list');
+    const aheadEl = document.getElementById('ahead-count');
+    const waitEl = document.getElementById('wait-time');
+
+    stepBackBtn.addEventListener('click', () => {
+      if (swapsLeft <= 0) return;
+      const partner = swappedWith[2 - swapsLeft];
+      swapsLeft -= 1;
+      ahead += 1;
+      wait += 2;
+      swapsBadge.textContent = `${swapsLeft} left`;
+      aheadEl.textContent = `${ahead} people`;
+      waitEl.textContent = `~${wait} min`;
+
+      historyBox.removeAttribute('hidden');
+      const li = document.createElement('li');
+      li.className = 'flex items-center justify-between tabular-nums';
+      li.innerHTML = `<span>Swapped with <strong class="font-mono text-primary">${partner}</strong></span><span class="font-mono text-on-surface-variant">Just now</span>`;
+      historyList.appendChild(li);
+
+      if (swapsLeft === 0) {
+        stepBackBtn.disabled = true;
+        stepBackBtn.classList.add('opacity-40', 'pointer-events-none');
+      }
+    });
+
+    const chimeToggle = document.getElementById('chime-toggle');
+    chimeToggle.addEventListener('click', () => {
+      const checked = chimeToggle.getAttribute('aria-checked') === 'true';
+      chimeToggle.setAttribute('aria-checked', String(!checked));
+      if (!checked) {
+        chimeToggle.classList.remove('bg-surface-container-highest', 'justify-start');
+        chimeToggle.classList.add('bg-primary-container', 'justify-end');
+      } else {
+        chimeToggle.classList.remove('bg-primary-container', 'justify-end');
+        chimeToggle.classList.add('bg-surface-container-highest', 'justify-start');
+      }
+    });
+
+    document.getElementById('simulate-call-btn').addEventListener('click', () => {
+      document.getElementById('grace-alert-banner').removeAttribute('hidden');
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "QueuePass Bank",
+  "description": "Instant branch check-in, live queue tracking, step-back token swaps, grace-period alerts, and a real-time teller counter dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

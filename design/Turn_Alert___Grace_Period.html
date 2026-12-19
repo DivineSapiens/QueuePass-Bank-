@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turn Alert &amp; Grace Period — QueuePass Bank</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="dea221887b182af5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8ED5FF',
+        'on-primary': '#00354A',
+        'primary-container': '#38BDF8',
+        'on-primary-container': '#002A3C',
+        'secondary': '#4EDEA3',
+        'on-secondary': '#003824',
+        'secondary-container': '#00A572',
+        'on-secondary-container': '#002114',
+        'tertiary': '#FFC174',
+        'on-tertiary': '#472A00',
+        'tertiary-container': '#F59E0B',
+        'on-tertiary-container': '#3B2200',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0B1326',
+        'on-background': '#DAE2FD',
+        'surface': '#0B1326',
+        'surface-dim': '#060E20',
+        'surface-bright': '#31394D',
+        'surface-container-lowest': '#060E20',
+        'surface-container-low': '#131B2E',
+        'surface-container': '#171F33',
+        'surface-container-high': '#222A3D',
+        'surface-container-highest': '#2D3449',
+        'on-surface': '#DAE2FD',
+        'surface-variant': '#3E484F',
+        'on-surface-variant': '#BDC8D1',
+        'outline': '#87929A',
+        'outline-variant': '#283044',
+        'inverse-surface': '#DAE2FD',
+        'inverse-on-surface': '#283044',
+        'inverse-primary': '#00668A',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-display': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '700' }],
+        'mono-display-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto w-full pb-24">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div>
+        <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">QueuePass Bank</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Apex Bank · Main Branch</p>
+      </div>
+      <button id="mute-chime-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm hover:bg-surface-bright">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">volume_up</span>
+        <span data-design-text-token="label-sm">Chime On</span>
+      </button>
+    </header>
+
+    <main class="px-page-margin flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- High-Visibility It's Your Turn Call-Up Card -->
+      <article data-component-id="card-callout" data-component-type="card" data-component-variant="callout" class="rounded-xl bg-surface-container-high border-2 border-secondary p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+            <span data-design-text-token="label-sm">It&#39;s your turn</span>
+          </span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-secondary tabular-nums">A-104</span>
+        </header>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-on-surface">Counter 3</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Teller: <strong class="text-on-surface font-semibold">Maya Chen</strong> · Teller &amp; Cash</p>
+        </div>
+
+        <!-- Grace Period Countdown Timer -->
+        <div class="rounded-lg bg-surface-container-lowest border border-tertiary/40 p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-tertiary uppercase">Grace Period</span>
+            <span id="grace-timer" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-tertiary tabular-nums">01:48</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden">
+            <div id="grace-bar" class="h-full rounded-full bg-tertiary-container" style="width: 90%;"></div>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Missing this 2-minute window automatically steps your token back 1 spot.
+          </p>
+        </div>
+      </article>
+
+      <!-- Action Buttons -->
+      <section class="flex flex-col gap-gutter-md">
+        <button id="checkin-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-primary active:scale-95 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-lg">I&#39;m at Counter 3 · Check in</span>
+        </button>
+
+        <a id="need-minute-btn" href="../live-token-queue-status/LiveTokenQueueStatus.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-bright transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_vert</span>
+          <span data-design-text-token="label-lg">Need a minute? Step back 1 spot</span>
+        </a>
+      </section>
+
+      <!-- Counter Wayfinding Directions -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-surface-container border border-outline-variant p-gutter-lg flex items-center gap-gutter-md">
+        <div class="w-10 h-10 shrink-0 rounded-md bg-surface-container-high text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md">directions</span>
+        </div>
+        <div class="min-w-0">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Counter 3 Wayfinding</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Ground Floor · Left Wing, 3rd desk past reception</p>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- Persistent 2-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface-container-low border-t border-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-2 h-16">
+        <a href="../live-token-queue-status/LiveTokenQueueStatus.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-primary border-t-2 border-primary-container">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">confirmation_number</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">My Token</span>
+        </a>
+        <a href="../qr-scan-bank-service/QRScanBankService.html" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_scanner</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Scan QR</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    const muteBtn = document.getElementById('mute-chime-btn');
+    muteBtn.addEventListener('click', () => {
+      const muted = muteBtn.getAttribute('aria-pressed') === 'true';
+      muteBtn.setAttribute('aria-pressed', String(!muted));
+      muteBtn.querySelector('.material-symbols-outlined').textContent = !muted ? 'volume_off' : 'volume_up';
+      muteBtn.querySelector('[data-design-text-token]').textContent = !muted ? 'Chime Muted' : 'Chime On';
+    });
+
+    const checkinBtn = document.getElementById('checkin-btn');
+    checkinBtn.addEventListener('click', () => {
+      checkinBtn.querySelector('[data-design-text-token]').textContent = 'Checked in at Counter 3';
+      checkinBtn.classList.remove('bg-primary-container', 'text-on-primary-container');
+      checkinBtn.classList.add('bg-secondary-container', 'text-on-secondary-container');
+    });
+  </script>
+
+
+</body></html>
